@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q1",
+    "question": "Which library is used to parse PDF files during ingestion?",
+    "expected_answer_keywords": ["pymupdf"],
+    "expected_text_substring": "parsed page by page using PyMuPDF",
+    "expect_answer": true
+  },
+  {
+    "id": "q2",
+    "question": "What is the target chunk size and overlap used when splitting documents?",
+    "expected_answer_keywords": ["1000", "120"],
+    "expected_text_substring": "1000 tokens",
+    "expect_answer": true
+  },
+  {
+    "id": "q3",
+    "question": "Which embedding model and vector dimension are used for indexing?",
+    "expected_answer_keywords": ["gemini-embedding-001", "768"],
+    "expected_text_substring": "gemini-embedding-001",
+    "expect_answer": true
+  },
+  {
+    "id": "q4",
+    "question": "How many candidate chunks are retrieved from Qdrant before reranking, and how many are kept after Cohere reranking?",
+    "expected_answer_keywords": ["10", "4"],
+    "expected_text_substring": "top 10 candidate chunks",
+    "expect_answer": true
+  },
+  {
+    "id": "q5",
+    "question": "What is the default maximum upload file size and what happens to scanned image-only PDFs?",
+    "expected_answer_keywords": ["20 mb", "rejected"],
+    "expected_text_substring": "capped at 20 MB",
+    "expect_answer": true
+  },
+  {
+    "id": "q6",
+    "question": "What is the annual licensing fee for Atlas Document Assistant?",
+    "expected_answer_keywords": [],
+    "expected_text_substring": "",
+    "expect_answer": false
+  }
+]

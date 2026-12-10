@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+python-multipart
+pymupdf
+google-genai
+qdrant-client
+pinecone
+cohere
+groq

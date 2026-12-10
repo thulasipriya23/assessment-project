@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini RAG – AI Document Question Answering</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Mini RAG</h1>
+        <p class="subtitle">Ask questions about your documents.</p>
+      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#upload-section">Upload</a>
+        <a href="#chat-section">Ask Questions</a>
+        <a href="#citations-section">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div id="config-warning" class="alert alert-warning" role="status" hidden></div>
+
+    <!-- Document Upload Section -->
+    <section id="upload-section" class="card" aria-labelledby="upload-heading">
+      <div class="section-header">
+        <h2 id="upload-heading">1. Upload Document</h2>
+      </div>
+
+      <div
+        id="drop-zone"
+        class="drop-zone"
+        tabindex="0"
+        role="button"
+        aria-label="Drag and drop a PDF or TXT file here, or press Enter to browse"
+      >
+        <p class="drop-zone-title">Drag and drop a PDF or TXT file here</p>
+        <p class="drop-zone-hint">Supported formats: .pdf, .txt</p>
+        <input
+          id="file-input"
+          type="file"
+          accept=".pdf,.txt,application/pdf,text/plain"
+          hidden
+        />
+        <button id="browse-btn" type="button" class="btn btn-secondary">
+          Browse files
+        </button>
+      </div>
+
+      <div id="upload-error" class="alert alert-error" role="alert" hidden></div>
+
+      <div id="document-status-card" class="status-grid" aria-live="polite">
+        <div class="status-item">
+          <span class="status-label">Document</span>
+          <span id="doc-name" class="status-value">None uploaded</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Processing Status</span>
+          <span id="doc-status" class="status-value">Waiting for file</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Chunks Created</span>
+          <span id="doc-chunks" class="status-value">—</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Indexing Result</span>
+          <span id="doc-indexed" class="status-value">Not indexed</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Chat Section -->
+      <section id="chat-section" class="card chat-card" aria-labelledby="chat-heading">
+        <div class="section-header">
+          <h2 id="chat-heading">2. Ask Questions</h2>
+          <button id="clear-chat-btn" type="button" class="btn btn-text" hidden>
+            Clear session
+          </button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <p id="chat-empty-state" class="empty-state">
+            Upload a document first, then ask a question about its contents.
+          </p>
+        </div>
+
+        <div id="chat-loading" class="loading-bar" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Retrieving context and generating answer...</span>
+        </div>
+
+        <div id="chat-error" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="query-form" class="query-form" novalidate>
+          <label for="question-input" class="sr-only">Ask a question</label>
+          <input
+            id="question-input"
+            type="text"
+            class="text-input"
+            placeholder="Ask a question about your uploaded document..."
+            autocomplete="off"
+          />
+          <button id="send-btn" type="submit" class="btn btn-primary">
+            Send
+          </button>
+        </form>
+      </section>
+
+      <!-- Source Citations Section -->
+      <aside id="citations-section" class="card citations-card" aria-labelledby="citations-heading">
+        <div class="section-header">
+          <h2 id="citations-heading">3. Source Citations</h2>
+        </div>
+
+        <div id="citations-list" class="citations-list" aria-live="polite">
+          <p id="citations-empty-state" class="empty-state">
+            Source snippets and page references for the latest answer will appear here.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

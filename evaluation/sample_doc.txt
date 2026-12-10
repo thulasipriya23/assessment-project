@@ -1,0 +1,13 @@
+Atlas Document Assistant Architecture & Operations Guide
+
+Section 1: System Purpose and Ingestion Pipeline
+Atlas Document Assistant is an internal knowledge retrieval service built on FastAPI and Python 3.13. It enables engineers to upload PDF and plain-text technical specifications and query them in natural language with grounded citations. During ingestion, PDF files are parsed page by page using PyMuPDF so each extracted block retains its exact source filename and page number. Plain-text files are decoded using UTF-8 with fallback support for cp1252 and latin-1 encodings.
+
+Section 2: Chunking and Embedding Strategy
+Extracted text is normalized and split into overlapping chunks targeting approximately 1000 tokens (roughly 750 English words) with a 120-token overlap (12 percent) between consecutive windows. Splitting prefers sentence boundaries in the final 30 percent of each window so semantic statements are preserved intact. Each chunk is assigned a deterministic UUIDv5 identifier derived from the document ID and chunk index, along with metadata fields: document_id, document_name, source, page_number, section, chunk_index, and token_count. Embeddings are generated using Google Gemini's gemini-embedding-001 model configured at 768 dimensions with task_type RETRIEVAL_DOCUMENT for indexed chunks and RETRIEVAL_QUERY for search queries.
+
+Section 3: Vector Storage, Retrieval, and Reranking
+Chunk vectors and metadata payloads are stored in a hosted Qdrant Cloud collection using cosine similarity. Filtering by document_id uses a Qdrant keyword payload index. At query time, the retriever fetches the top 10 candidate chunks from Qdrant Cloud. Those 10 candidates are passed to Cohere's Rerank API (rerank-v3.5), which scores semantic relevance against the user's question and selects the top 4 chunks. If Cohere is unavailable and ALLOW_RERANK_FALLBACK is enabled, the system logs a warning and falls back to the top 4 vector similarity results while notifying the client.
+
+Section 4: Grounded LLM Generation and Operational Limits
+The top 4 reranked chunks are formatted with numbered brackets ([1] through [4]) and passed to either Groq (llama-3.3-70b-versatile) or Google Gemini (gemini-2.5-flash) at temperature 0.1. The system prompt instructs the model to answer strictly from the provided excerpts, include inline citations, and return a standard insufficient-context response if the answer is not present. Uploaded documents are capped at 20 MB by default, and scanned image-only PDFs without an embedded text layer are rejected because OCR is not enabled.
