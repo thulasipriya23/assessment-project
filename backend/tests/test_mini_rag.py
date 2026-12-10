@@ -219,8 +219,15 @@ class TestAPIEndpoints(unittest.TestCase):
         self.client = TestClient(app)
 
     def test_health_and_frontend_assets(self) -> None:
-        health = self.client.get("/health")
+        health = self.client.get(
+            "/health",
+            headers={"Origin": "https://assessment-project-backend-seven.vercel.app"},
+        )
         self.assertEqual(health.status_code, 200)
+        self.assertIn(
+            health.headers.get("access-control-allow-origin"),
+            {"*", "https://assessment-project-backend-seven.vercel.app"},
+        )
         self.assertEqual(self.client.get("/").status_code, 200)
         self.assertEqual(self.client.get("/logo.svg").status_code, 200)
 
