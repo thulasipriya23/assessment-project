@@ -17,7 +17,11 @@ def _clean_secret(name: str) -> str:
 
 
 def _parse_origins(raw_origins: str) -> list[str]:
-    origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    origins = [
+        origin.strip().rstrip("/") if origin.strip() != "*" else "*"
+        for origin in raw_origins.split(",")
+        if origin.strip()
+    ]
     return origins or ["http://127.0.0.1:8000", "http://localhost:8000"]
 
 
