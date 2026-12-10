@@ -231,8 +231,10 @@ All **10/10** unit and API contract tests pass (`TestDocumentProcessor`, `TestSe
 
 ## 13. Deployment
 
+- **Live Render URL (Full Stack):** https://assessment-project-1-zamr.onrender.com
+  - Verified end-to-end: `GET /health` (`200 OK`, all 4 providers active), `GET /` (frontend UI), `POST /upload` (`200 OK`, Pinecone indexing), and `POST /query` (`200 OK`, Cohere rerank + Groq grounded citations + no-answer handling).
 - **Render (Single-Service or Backend):** `render.yaml` configures FastAPI (`uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT`) with `/health` health checks and all environment variables.
-- **Vercel (Optional Separate Frontend):** `vercel.json` publishes `frontend/`. Set `window.MINI_RAG_API_URL` in `frontend/config.js` to your Render backend URL and add the Vercel origin to `CORS_ORIGINS` on Render.
+- **Vercel (Optional Separate Frontend):** `vercel.json` publishes `frontend/`. `frontend/config.js` routes non-local requests to `https://assessment-project-1-zamr.onrender.com`; set `CORS_ORIGINS` on Render to include your Vercel domain.
 
 ## 14. Known Limitations
 
