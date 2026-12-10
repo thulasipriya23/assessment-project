@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="Mini RAG logo">
+  <rect width="40" height="40" rx="10" fill="#2563EB" />
+  <path d="M12 10.5C12 9.67157 12.6716 9 13.5 9H22.5L28 14.5V29.5C28 30.3284 27.3284 31 26.5 31H13.5C12.6716 31 12 30.3284 12 29.5V10.5Z" fill="#FFFFFF" />
+  <path d="M22.5 9V14.5H28" fill="#DBEAFE" />
+  <rect x="15" y="17.5" width="9" height="2" rx="1" fill="#2563EB" />
+  <rect x="15" y="21.5" width="6.5" height="2" rx="1" fill="#93C5FD" />
+  <circle cx="24.5" cy="24.5" r="3.25" stroke="#1D4ED8" stroke-width="2" fill="#FFFFFF" />
+  <path d="M26.9 26.9L29 29" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
+</svg>

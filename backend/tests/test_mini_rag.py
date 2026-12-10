@@ -222,6 +222,7 @@ class TestAPIEndpoints(unittest.TestCase):
         health = self.client.get("/health")
         self.assertEqual(health.status_code, 200)
         self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertEqual(self.client.get("/logo.svg").status_code, 200)
 
     def test_upload_validation_and_provider_errors(self) -> None:
         r_bad = self.client.post("/upload", files={"file": ("bad.docx", b"123", "application/octet-stream")})
