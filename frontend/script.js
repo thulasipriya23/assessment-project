@@ -386,11 +386,12 @@ dropZone.addEventListener("drop", (event) => {
 queryForm.addEventListener("submit", handleQuerySubmit);
 clearChatBtn.addEventListener("click", clearSessionMessages);
 
-async function checkBackendHealth() {
+async function checkBackendHealth(attempt = 0) {
+  const maxRetries = 12;
   try {
     const response = await fetch(`${API_BASE_URL}/health`);
     if (!response.ok) {
-      return;
+      throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
     const providers = data.providers || {};
@@ -403,11 +404,21 @@ async function checkBackendHealth() {
       configWarning.textContent =
         `Backend is running, but required environment variables are not configured yet: ${missing.join(", ")}. Add them to backend/.env to enable indexing and Q&A.`;
       configWarning.hidden = false;
+    } else if (configWarning) {
+      configWarning.textContent = "";
+      configWarning.hidden = true;
     }
   } catch {
     if (configWarning) {
-      configWarning.textContent = `Cannot reach backend API at ${API_BASE_URL || window.location.origin}.`;
-      configWarning.hidden = false;
+      if (attempt < maxRetries) {
+        configWarning.textContent =
+          `Waking up backend server at ${API_BASE_URL || window.location.origin} (Render free tier can take ~50s after idle/deploy). Retrying...`;
+        configWarning.hidden = false;
+        setTimeout(() => checkBackendHealth(attempt + 1), 5000);
+      } else {
+        configWarning.textContent = `Cannot reach backend API at ${API_BASE_URL || window.location.origin}.`;
+        configWarning.hidden = false;
+      }
     }
   }
 }
